@@ -1,0 +1,6 @@
+acts/
+__pycache__/
+*.pyc
+*.gscc
+*.gscc.sha256
+*.dmp
