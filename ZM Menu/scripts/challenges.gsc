@@ -41,8 +41,8 @@ AllChallenges(target, type)
 
         if(kind == "global")
         {
-            target setdstat("PlayerStatsList", name, "StatValue", amount);
-            target setdstat("PlayerStatsList", name, "ChallengeValue", amount);
+            target set_general(name, "StatValue", amount, unlock);
+            target set_general(name, "ChallengeValue", amount, unlock);
         }
         else if(isdefined(split) && split != "")
         {
@@ -51,12 +51,12 @@ AllChallenges(target, type)
             {
                 if(kind == "attachment")
                 {
-                    target setdstat("attachments", items[i], "stats", name, "StatValue", amount);
-                    target setdstat("attachments", items[i], "stats", name, "ChallengeValue", amount);
+                    target set_attachment(items[i], name, "StatValue", amount, unlock);
+                    target set_attachment(items[i], name, "ChallengeValue", amount, unlock);
                     for(b = 1; b < 7; b++)
                     {
-                        target setdstat("attachments", items[i], "stats", "challenge" + b, "StatValue", amount);
-                        target setdstat("attachments", items[i], "stats", "challenge" + b, "ChallengeValue", amount);
+                        target set_attachment(items[i], "challenge" + b, "StatValue", amount, unlock);
+                        target set_attachment(items[i], "challenge" + b, "ChallengeValue", amount, unlock);
                     }
                 }
                 else if(unlock)
@@ -76,4 +76,27 @@ AllChallenges(target, type)
     if(target != self)
         self iprintlnbold("^2" + target.name + ":^7 " + type + " All Challenges ^2Complete");
     target iprintlnbold(type + " All Challenges ^2Complete");
+}
+
+// Unlocking only ever raises a counter: one that is already higher, or that
+// can't be read, is left alone. Resetting always writes.
+should_write(now, amount, unlock)
+{
+    if(!unlock)
+        return true;
+    return isdefined(now) && now < amount;
+}
+
+set_general(name, field, amount, unlock)
+{
+    now = self getdstat("PlayerStatsList", name, field);
+    if(should_write(now, amount, unlock))
+        self setdstat("PlayerStatsList", name, field, amount);
+}
+
+set_attachment(item, name, field, amount, unlock)
+{
+    now = self getdstat("attachments", item, "stats", name, field);
+    if(should_write(now, amount, unlock))
+        self setdstat("attachments", item, "stats", name, field, amount);
 }

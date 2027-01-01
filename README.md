@@ -54,7 +54,7 @@ Restart the game before you play multiplayer or campaign. They crash with this m
 
 Three options change your real account: **Liquid Divinium**, **Unlock all challenges** and **Clear clan tag**. No other option is meant to, but the game can still save normal stats such as kills and rounds.
 
-Known issue: **Unlock all challenges** sets each counter to its top target, even if yours was already higher.
+**Unlock all challenges** only raises counters: one that is already higher stays as it is. Weapon challenges are added to every time you use it, so use it once.
 
 See [every ZM Menu option](#every-zm-menu-option) below.
 
@@ -473,5 +473,5 @@ Grouped by menu page. *(page)* opens another page.
 ## Credits
 
 - The language engine that Pingu's Compiler uses is from [T7 Compiler](https://github.com/shiversoftdev/t7-compiler), by Serious. It is not included here: the setup step gets it from there.
-- The `inject.bat` files in the menu folders are the older way to inject, and are not needed. They use [acts](https://github.com/ate47/atian-cod-tools) by ate47, and Python.
+- `inject.py` in the menu folders and `MP Unlock Test\inject.bat` are the older way to inject, and are not needed. They use [acts](https://github.com/ate47/atian-cod-tools) by ate47, and Python.
 - The challenge unlock started from a function in another Black Ops III menu.
