@@ -4,3 +4,9 @@ __pycache__/
 *.gscc
 *.gscc.sha256
 *.dmp
+# Pingu's Compiler: your own list, the engine's files and test leftovers
+saved menus.txt
+Pingu's Compiler/bin/*.dll
+Pingu's Compiler/bin/*.db
+Pingu's Compiler/tests/tests.exe
+Pingu's Compiler/tests/padding.bin
